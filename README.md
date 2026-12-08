@@ -20,22 +20,22 @@ SQL analysis of a B2B SaaS business from two angles:
 ## ❓ Business questions & 🔑 answers
 
 ### 1. Is growth healthy? → Growing fast, but churn is growing faster
-![MRR bridge](charts/mrr_bridge.png)
+![MRR bridge](mrr_bridge.png)
 
 - MRR grew from $317K (Dec 2024) to **$805K (Dec 2025)**.
 - In 2025, new customers added $517K of MRR and upsells added $95K, but we **lost $125K** (churn $95K + downgrades $30K).
 - **Churned MRR rose 3.7×** in 2025 (from $4.2K in January to $15.5K in December), while new MRR rose only 1.9×. Growth is slowing from ~10% to ~6% a month.
 
-*Queries:* [`01_mrr_arr_trend.sql`](sql/01_mrr_arr_trend.sql) · [`02_mrr_bridge.sql`](sql/02_mrr_bridge.sql)
+*Queries:* [`01_mrr_arr_trend.sql`](01_mrr_arr_trend.sql) · [`02_mrr_bridge.sql`](02_mrr_bridge.sql)
 
 ### 2. Do customers stay? → The big drop happens at the 12-month mark
-![Cohort retention](charts/cohort_retention.png)
+![Cohort retention](cohort_retention.png)
 
 - About **90% of every cohort still pays after 3 months** and 83–90% after 6 months.
 - Retention falls to **64–70% at month 12**. This is when annual contracts come up for renewal.
 - **NRR is 93%** — upsells don't fully cover what we lose. Healthy B2B SaaS usually aims for 100%+.
 
-*Queries:* [`03_cohort_retention.sql`](sql/03_cohort_retention.sql) · [`04_nrr_grr.sql`](sql/04_nrr_grr.sql)
+*Queries:* [`03_cohort_retention.sql`](03_cohort_retention.sql) · [`04_nrr_grr.sql`](04_nrr_grr.sql)
 
 ### 3. Who leaves? → Monthly SMB customers from Paid Search
 
@@ -57,7 +57,7 @@ SQL analysis of a B2B SaaS business from two angles:
 - **Annual billing cuts SMB churn by 3×** (5.9% → 2.0% a month).
 - **Paid Search is the weakest channel:** it brings the most customers (635), but only half are still paying after a year.
 
-*Queries:* [`05_churn_by_segment.sql`](sql/05_churn_by_segment.sql) · [`07_cac_payback.sql`](sql/07_cac_payback.sql)
+*Queries:* [`05_churn_by_segment.sql`](05_churn_by_segment.sql) · [`07_cac_payback.sql`](07_cac_payback.sql)
 
 ### 4. Did the Starter price increase ($99 → $129, April 2025) pay off? → Not yet
 
@@ -71,15 +71,15 @@ SQL analysis of a B2B SaaS business from two angles:
 - **Rough estimate:** the higher price adds about **$8.0K MRR** (267 customers × $30), but about 80 extra customers left, which is about **$10.3K MRR** lost. **Net about –$2.3K MRR.**
 - It pays off only if churn returns to the old level (3.6%).
 
-*Query:* [`06_price_increase_impact.sql`](sql/06_price_increase_impact.sql)
+*Query:* [`06_price_increase_impact.sql`](06_price_increase_impact.sql)
 
 ### 5. Finance: cash vs. revenue → Annual prepaid plans fund growth
-![Revenue recognition](charts/revenue_recognition.png)
+![Revenue recognition](revenue_recognition.png)
 
 - 2025 **billings: $8.17M**, **recognized revenue: $6.66M**. The difference is cash collected for service we still owe.
 - **Deferred revenue reached $2.69M** in Dec 2025, about **3.4 months of revenue** paid in advance.
 
-*Query:* [`08_revenue_recognition.sql`](sql/08_revenue_recognition.sql)
+*Query:* [`08_revenue_recognition.sql`](08_revenue_recognition.sql)
 
 ### 6. Finance: are we collecting? → Faster, but $109K is over 90 days late
 
@@ -94,7 +94,7 @@ SQL analysis of a B2B SaaS business from two angles:
 - The over-90-days bucket is spread across all segments ($31K SMB, $38K Mid-Market, $40K Enterprise). It is mostly invoices that were never paid (for example, failed card payments).
 - **Low single-customer risk:** the top 10 customers are only 3.1% of ARR. The top 20% of customers make 54% of ARR.
 
-*Queries:* [`09_ar_aging.sql`](sql/09_ar_aging.sql) · [`10_dso.sql`](sql/10_dso.sql) · [`11_revenue_concentration.sql`](sql/11_revenue_concentration.sql)
+*Queries:* [`09_ar_aging.sql`](09_ar_aging.sql) · [`10_dso.sql`](10_dso.sql) · [`11_revenue_concentration.sql`](11_revenue_concentration.sql)
 
 ---
 
@@ -135,22 +135,20 @@ customers ──< subscriptions >── plans
 
 ```bash
 pip install duckdb pandas matplotlib
-python generate_data.py   # creates data/*.csv
-python run_all.py         # runs every query, saves results/*.csv
-python make_charts.py     # draws charts/*.png
+python generate_data.py   # creates the data CSV files
+python run_all.py         # runs every query, saves the result CSV files
+python make_charts.py     # draws the chart PNG files
 ```
 
 The SQL is written for **DuckDB** and is close to PostgreSQL.
 
 ## 📂 Repository
 
-```
-generate_data.py        sample data generator (fixed seed)
-run_all.py              runs all SQL files
-make_charts.py          charts for this README
-sql/00_schema.sql       tables, data load, helper view
-sql/01–11_*.sql         one business question per file
-results/                query outputs (CSV)
-charts/                 README charts
-data/                   generated CSV data
-```
+| Files | What they are |
+|-------|---------------|
+| `00_schema.sql` | Tables, data load and helper view |
+| `01_…sql` – `11_…sql` | One business question per file |
+| `customers.csv`, `subscriptions.csv`, `invoices.csv`, `payments.csv`, `plans.csv`, `marketing_spend.csv` | Sample data |
+| `01_…csv` – `11_…csv` | Query results |
+| `*.png` | README charts |
+| `generate_data.py`, `run_all.py`, `make_charts.py` | Scripts to rebuild everything |
