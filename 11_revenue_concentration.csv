@@ -1,0 +1,6 @@
+label,customers,arr,pct_of_arr
+Top 10 customers,10,300000.0,3.1
+Top 10% of customers,138,3692076.0,38.2
+Top 20% of customers,277,5191608.0,53.8
+Enterprise segment,159,3299630.0,34.2
+All customers,1383,9658629.0,100.0

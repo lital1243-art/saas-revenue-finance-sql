@@ -1,0 +1,5 @@
+plan_id,plan_name,list_price,target_segment
+P1,Starter,99,SMB
+P2,Growth,299,SMB
+P3,Scale,899,Mid-Market
+P4,Enterprise,2500,Enterprise

@@ -1,0 +1,11 @@
+cut,grp,customer_months,churned,monthly_churn_pct
+Acquisition channel,Paid Search,3620,174,4.81
+Acquisition channel,Content / SEO,3149,92,2.92
+Acquisition channel,Partners,2472,50,2.02
+Acquisition channel,Outbound Sales,2193,24,1.09
+Segment × billing,SMB · monthly,4441,261,5.88
+Segment × billing,SMB · annual,1990,39,1.96
+Segment × billing,Mid-Market · monthly,2053,30,1.46
+Segment × billing,Mid-Market · annual,1748,8,0.46
+Segment × billing,Enterprise · annual,1005,2,0.2
+Segment × billing,Enterprise · monthly,197,0,0.0
