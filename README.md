@@ -1,11 +1,12 @@
 # 💳 SaaS Revenue & Finance Analytics in SQL
 
-SQL analysis of a B2B SaaS business from two angles:
+SQL analysis of a B2B SaaS business from three angles:
 
 - **Product / growth:** MRR, churn, cohort retention, net revenue retention, payback per channel.
 - **Finance:** billings vs. recognized revenue, deferred revenue, accounts receivable aging and DSO.
+- **Cost & profitability:** a cost allocation model that splits the general ledger (GL) across customers, reconciles back to the books, and shows margin by segment and plan.
 
-> **Data:** synthetic data for a fictional company, **"Flowly"** — 1,791 customers, 2,208 subscription periods, 10,161 invoices and 9,748 payments, Jan 2024 – Dec 2025. It is created by `generate_data.py` with a fixed seed, so every number below can be reproduced.
+> **Data:** synthetic data for a fictional company, **"Flowly"** — 1,791 customers, 2,208 subscription periods, 10,161 invoices, 9,748 payments, 10,443 support tickets and 168 GL rows, Jan 2024 – Dec 2025. It is created by `generate_data.py` with a fixed seed, so every number below can be reproduced.
 
 ---
 
@@ -14,6 +15,10 @@ SQL analysis of a B2B SaaS business from two angles:
 | ARR | Paying customers | ARPA / month | Net revenue retention | Gross revenue retention | DSO |
 |-----|------------------|--------------|-----------------------|-------------------------|-----|
 | **$9.66M** | **1,383** | **$582** | **93%** | **80%** | **32 days** |
+
+| 2025 revenue | Gross margin | Contribution margin | GL costs allocated to customers | Reconciliation to GL |
+|--------------|--------------|---------------------|---------------------------------|----------------------|
+| **$6.66M** | **78.9%** | **30.8%** | **64%** ($4.61M of $7.21M) | **✅ 0 difference, 24 months × 7 cost centers** |
 
 ---
 
@@ -96,6 +101,39 @@ SQL analysis of a B2B SaaS business from two angles:
 
 *Queries:* [`09_ar_aging.sql`](09_ar_aging.sql) · [`10_dso.sql`](10_dso.sql) · [`11_revenue_concentration.sql`](11_revenue_concentration.sql)
 
+### 7. Cost allocation: where does each dollar of cost go? → 64% reaches customers, and the model ties to the books
+
+The rules are written as a spec first ([`cost_allocation_spec.md`](cost_allocation_spec.md)), then built in SQL. Each cost center is split by the driver that causes it:
+
+| Cost center | 2025 GL | Driver | Allocated to customers |
+|-------------|---------|--------|------------------------|
+| Cloud hosting | $913K | Compute units | $879K (96%) |
+| Support | $461K | Support minutes | $461K (100%) |
+| Payment fees | $63K | Estimated fee (card vs. bank transfer) | $63K (100%) |
+| Customer success | $792K | MRR, Mid-Market & Enterprise only | $792K (100%) |
+| Sales & marketing | $2.42M | New customers per month and channel | $2.42M (100%) |
+| R&D, G&A | $2.57M | — | Not allocated (shared cost) |
+
+- **Reconciliation:** for every month and cost center, *GL = allocated + not allocated by rule*. The difference is **$0 in all 168 checks**. Revenue in the model also matches query 08 ($6.66M).
+- **Caught before it shipped:** two **internal test accounts** (`INTERNAL-QA`, `INTERNAL-DEMO`) appear in the usage data but are not customers. They used **$44K of hosting** over two years. The model keeps this cost out of customer margins, instead of spreading it silently over real customers.
+
+*Queries:* [`12_cost_allocation.sql`](12_cost_allocation.sql) · [`13_reconciliation.sql`](13_reconciliation.sql)
+
+### 8. Profitability: which customers make us money? → Every plan has a healthy gross margin, but Starter loses money after acquisition cost
+![Profitability by plan](profitability_by_plan.png)
+
+| 2025 | Revenue | Gross margin | Contribution margin |
+|------|---------|--------------|---------------------|
+| Mid-Market | $3.06M | 82.4% | 35.2% |
+| Enterprise | $2.24M | 75.4% | 38.8% |
+| SMB | $1.36M | 76.9% | **7.7%** |
+
+- **Starter:** 581 customers brought $421K of revenue, but cost **$543K to acquire**. Contribution margin: **–58%**. This is a one-year view (acquisition cost is booked when the customer is won), but with Starter's higher churn, much of that cost is never paid back.
+- **Enterprise has the lowest gross margin (75%)**: each Enterprise customer uses about 4× more support than a Mid-Market customer (support is 9.6% of its revenue). It still has the best contribution margin.
+- **120 customers have a gross margin under 50%.** 95% of them are SMB. They open **2.4× more support tickets** and their hosting costs 44–54% of their revenue (vs. 12–15% for everyone else). They are only 2% of revenue.
+
+*Queries:* [`14_profitability_by_segment.sql`](14_profitability_by_segment.sql) · [`15_margin_buckets.sql`](15_margin_buckets.sql)
+
 ---
 
 ## 💡 Recommendations
@@ -105,6 +143,9 @@ SQL analysis of a B2B SaaS business from two angles:
 3. **Start renewal work 90 days before month 12** — that is where most customers are lost.
 4. **Review the Starter price.** Test $119, or keep $129 but add value, and track churn monthly until it is back near 3.6%.
 5. **Collections:** retry failed cards automatically, and review the $109K over 90 days for collection or write-off.
+6. **Cut acquisition cost for Starter.** Stop paid campaigns that bring Starter customers, and let them sign up on their own (content, free trial).
+7. **Add usage limits for heavy SMB users,** or move them to the Growth plan. 120 customers cost almost as much to serve as they pay.
+8. **Keep internal test accounts out of the usage data,** or tag them at the source, so cost reports stay clean.
 
 ---
 
@@ -119,17 +160,26 @@ SQL analysis of a B2B SaaS business from two angles:
 | `LATERAL` join | `10` |
 | Cohort analysis, NRR / GRR, MRR bridge | `02`, `03`, `04` |
 | Finance logic: revenue recognition, deferred revenue, AR aging, DSO | `08`, `09`, `10` |
+| Cost allocation by driver, `PARTITION BY` shares, `UNION ALL` of rules, reusable views | `12` |
+| Reconciliation to the GL with a pass / fail check | `13` |
+| `GROUPING SETS`, `GROUPING()`, `QUALIFY` | `14` |
+| Margin buckets with `CASE`, unit economics per customer | `15` |
 
 ## 🗂️ Data model
 
 ```
 customers ──< subscriptions >── plans
     │
-    └──< invoices ──< payments            marketing_spend (month × channel)
+    ├──< invoices ──< payments            marketing_spend (month × channel)
+    ├──< support_tickets
+    └──< usage (also internal test accounts)
+
+gl_expenses (month × GL account × cost center) ──> allocation_rules (one rule per cost center)
 ```
 
 - `subscriptions`: one row per period with the same plan and price. An upgrade, downgrade or price change closes a row and opens a new one.
 - `customer_month_mrr` (view): each customer's MRR at every month end. Most queries build on it.
+- `cost_allocation` (view, built in `12`): allocated cost per customer, month and cost center. Queries `13`–`15` build on it.
 
 ## ▶️ How to run
 
@@ -147,8 +197,9 @@ The SQL is written for **DuckDB** and is close to PostgreSQL.
 | Files | What they are |
 |-------|---------------|
 | `00_schema.sql` | Tables, data load and helper view |
-| `01_…sql` – `11_…sql` | One business question per file |
-| `customers.csv`, `subscriptions.csv`, `invoices.csv`, `payments.csv`, `plans.csv`, `marketing_spend.csv` | Sample data |
-| `01_…csv` – `11_…csv` | Query results |
+| `01_…sql` – `15_…sql` | One business question per file |
+| `cost_allocation_spec.md` | Cost allocation rules, assumptions and checks (the spec for queries 12–15) |
+| `customers.csv`, `subscriptions.csv`, `invoices.csv`, `payments.csv`, `plans.csv`, `marketing_spend.csv`, `usage.csv`, `support_tickets.csv`, `gl_expenses.csv`, `allocation_rules.csv` | Sample data |
+| `01_…csv` – `15_…csv` | Query results |
 | `*.png` | README charts |
 | `generate_data.py`, `run_all.py`, `make_charts.py` | Scripts to rebuild everything |

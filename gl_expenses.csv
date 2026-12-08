@@ -1,0 +1,169 @@
+month,gl_account,account_name,cost_center,amount
+2024-01-01,5100,Cloud Hosting,CC-100 Infrastructure,2240.51
+2024-01-01,5200,Customer Support,CC-200 Support,10012.2
+2024-01-01,5300,Payment Processing Fees,CC-300 Finance Ops,265.57
+2024-01-01,6100,Customer Success,CC-400 Customer Success,38000
+2024-01-01,6200,Sales & Marketing,CC-500 Sales & Marketing,77370.0
+2024-01-01,6300,Research & Development,CC-600 R&D,109622.42
+2024-01-01,6400,General & Administrative,CC-700 G&A,46809.22
+2024-02-01,5100,Cloud Hosting,CC-100 Infrastructure,4163.65
+2024-02-01,5200,Customer Support,CC-200 Support,10058.4
+2024-02-01,5300,Payment Processing Fees,CC-300 Finance Ops,507.7
+2024-02-01,6100,Customer Success,CC-400 Customer Success,39600
+2024-02-01,6200,Sales & Marketing,CC-500 Sales & Marketing,72576.0
+2024-02-01,6300,Research & Development,CC-600 R&D,113624.29
+2024-02-01,6400,General & Administrative,CC-700 G&A,47342.11
+2024-03-01,5100,Cloud Hosting,CC-100 Infrastructure,7616.47
+2024-03-01,5200,Customer Support,CC-200 Support,11510.55
+2024-03-01,5300,Payment Processing Fees,CC-300 Finance Ops,606.71
+2024-03-01,6100,Customer Success,CC-400 Customer Success,41200
+2024-03-01,6200,Sales & Marketing,CC-500 Sales & Marketing,131937.0
+2024-03-01,6300,Research & Development,CC-600 R&D,118564.42
+2024-03-01,6400,General & Administrative,CC-700 G&A,48218.88
+2024-04-01,5100,Cloud Hosting,CC-100 Infrastructure,9914.7
+2024-04-01,5200,Customer Support,CC-200 Support,12934.35
+2024-04-01,5300,Payment Processing Fees,CC-300 Finance Ops,1209.92
+2024-04-01,6100,Customer Success,CC-400 Customer Success,42800
+2024-04-01,6200,Sales & Marketing,CC-500 Sales & Marketing,88462.0
+2024-04-01,6300,Research & Development,CC-600 R&D,114798.92
+2024-04-01,6400,General & Administrative,CC-700 G&A,46401.42
+2024-05-01,5100,Cloud Hosting,CC-100 Infrastructure,13952.82
+2024-05-01,5200,Customer Support,CC-200 Support,14360.25
+2024-05-01,5300,Payment Processing Fees,CC-300 Finance Ops,1230.74
+2024-05-01,6100,Customer Success,CC-400 Customer Success,44400
+2024-05-01,6200,Sales & Marketing,CC-500 Sales & Marketing,127642.0
+2024-05-01,6300,Research & Development,CC-600 R&D,120743.48
+2024-05-01,6400,General & Administrative,CC-700 G&A,49635.51
+2024-06-01,5100,Cloud Hosting,CC-100 Infrastructure,18816.22
+2024-06-01,5200,Customer Support,CC-200 Support,16063.35
+2024-06-01,5300,Payment Processing Fees,CC-300 Finance Ops,1608.6
+2024-06-01,6100,Customer Success,CC-400 Customer Success,46000
+2024-06-01,6200,Sales & Marketing,CC-500 Sales & Marketing,147424.0
+2024-06-01,6300,Research & Development,CC-600 R&D,124761.56
+2024-06-01,6400,General & Administrative,CC-700 G&A,47850.72
+2024-07-01,5100,Cloud Hosting,CC-100 Infrastructure,20519.9
+2024-07-01,5200,Customer Support,CC-200 Support,17282.4
+2024-07-01,5300,Payment Processing Fees,CC-300 Finance Ops,1748.81
+2024-07-01,6100,Customer Success,CC-400 Customer Success,47600
+2024-07-01,6200,Sales & Marketing,CC-500 Sales & Marketing,107833.0
+2024-07-01,6300,Research & Development,CC-600 R&D,125230.09
+2024-07-01,6400,General & Administrative,CC-700 G&A,49647.14
+2024-08-01,5100,Cloud Hosting,CC-100 Infrastructure,25770.41
+2024-08-01,5200,Customer Support,CC-200 Support,19162.95
+2024-08-01,5300,Payment Processing Fees,CC-300 Finance Ops,1817.12
+2024-08-01,6100,Customer Success,CC-400 Customer Success,49200
+2024-08-01,6200,Sales & Marketing,CC-500 Sales & Marketing,134675.0
+2024-08-01,6300,Research & Development,CC-600 R&D,126519.85
+2024-08-01,6400,General & Administrative,CC-700 G&A,48219.67
+2024-09-01,5100,Cloud Hosting,CC-100 Infrastructure,29121.09
+2024-09-01,5200,Customer Support,CC-200 Support,21059.25
+2024-09-01,5300,Payment Processing Fees,CC-300 Finance Ops,2264.36
+2024-09-01,6100,Customer Success,CC-400 Customer Success,50800
+2024-09-01,6200,Sales & Marketing,CC-500 Sales & Marketing,126110.0
+2024-09-01,6300,Research & Development,CC-600 R&D,127003.48
+2024-09-01,6400,General & Administrative,CC-700 G&A,49399.99
+2024-10-01,5100,Cloud Hosting,CC-100 Infrastructure,33630.02
+2024-10-01,5200,Customer Support,CC-200 Support,23039.55
+2024-10-01,5300,Payment Processing Fees,CC-300 Finance Ops,2713.29
+2024-10-01,6100,Customer Success,CC-400 Customer Success,52400
+2024-10-01,6200,Sales & Marketing,CC-500 Sales & Marketing,178049.0
+2024-10-01,6300,Research & Development,CC-600 R&D,134326.62
+2024-10-01,6400,General & Administrative,CC-700 G&A,53514.06
+2024-11-01,5100,Cloud Hosting,CC-100 Infrastructure,41539.74
+2024-11-01,5200,Customer Support,CC-200 Support,23626.5
+2024-11-01,5300,Payment Processing Fees,CC-300 Finance Ops,2273.54
+2024-11-01,6100,Customer Success,CC-400 Customer Success,54000
+2024-11-01,6200,Sales & Marketing,CC-500 Sales & Marketing,210438.0
+2024-11-01,6300,Research & Development,CC-600 R&D,134854.09
+2024-11-01,6400,General & Administrative,CC-700 G&A,53247.62
+2024-12-01,5100,Cloud Hosting,CC-100 Infrastructure,44911.13
+2024-12-01,5200,Customer Support,CC-200 Support,26753.4
+2024-12-01,5300,Payment Processing Fees,CC-300 Finance Ops,3553.81
+2024-12-01,6100,Customer Success,CC-400 Customer Success,55600
+2024-12-01,6200,Sales & Marketing,CC-500 Sales & Marketing,215465.0
+2024-12-01,6300,Research & Development,CC-600 R&D,140072.83
+2024-12-01,6400,General & Administrative,CC-700 G&A,53944.14
+2025-01-01,5100,Cloud Hosting,CC-100 Infrastructure,47304.46
+2025-01-01,5200,Customer Support,CC-200 Support,28282.2
+2025-01-01,5300,Payment Processing Fees,CC-300 Finance Ops,3252.0
+2025-01-01,6100,Customer Success,CC-400 Customer Success,57200
+2025-01-01,6200,Sales & Marketing,CC-500 Sales & Marketing,128437.0
+2025-01-01,6300,Research & Development,CC-600 R&D,144938.71
+2025-01-01,6400,General & Administrative,CC-700 G&A,52125.14
+2025-02-01,5100,Cloud Hosting,CC-100 Infrastructure,53201.84
+2025-02-01,5200,Customer Support,CC-200 Support,28669.65
+2025-02-01,5300,Payment Processing Fees,CC-300 Finance Ops,3587.63
+2025-02-01,6100,Customer Success,CC-400 Customer Success,58800
+2025-02-01,6200,Sales & Marketing,CC-500 Sales & Marketing,156192.0
+2025-02-01,6300,Research & Development,CC-600 R&D,139088.24
+2025-02-01,6400,General & Administrative,CC-700 G&A,56103.18
+2025-03-01,5100,Cloud Hosting,CC-100 Infrastructure,55633.05
+2025-03-01,5200,Customer Support,CC-200 Support,30853.65
+2025-03-01,5300,Payment Processing Fees,CC-300 Finance Ops,3556.22
+2025-03-01,6100,Customer Success,CC-400 Customer Success,60400
+2025-03-01,6200,Sales & Marketing,CC-500 Sales & Marketing,150598.0
+2025-03-01,6300,Research & Development,CC-600 R&D,147078.4
+2025-03-01,6400,General & Administrative,CC-700 G&A,54460.55
+2025-04-01,5100,Cloud Hosting,CC-100 Infrastructure,62497.0
+2025-04-01,5200,Customer Support,CC-200 Support,31961.4
+2025-04-01,5300,Payment Processing Fees,CC-300 Finance Ops,4379.72
+2025-04-01,6100,Customer Success,CC-400 Customer Success,62000
+2025-04-01,6200,Sales & Marketing,CC-500 Sales & Marketing,185878.0
+2025-04-01,6300,Research & Development,CC-600 R&D,151058.43
+2025-04-01,6400,General & Administrative,CC-700 G&A,56851.93
+2025-05-01,5100,Cloud Hosting,CC-100 Infrastructure,65566.91
+2025-05-01,5200,Customer Support,CC-200 Support,36701.1
+2025-05-01,5300,Payment Processing Fees,CC-300 Finance Ops,4221.99
+2025-05-01,6100,Customer Success,CC-400 Customer Success,63600
+2025-05-01,6200,Sales & Marketing,CC-500 Sales & Marketing,212879.0
+2025-05-01,6300,Research & Development,CC-600 R&D,146879.67
+2025-05-01,6400,General & Administrative,CC-700 G&A,59729.7
+2025-06-01,5100,Cloud Hosting,CC-100 Infrastructure,73181.13
+2025-06-01,5200,Customer Support,CC-200 Support,37222.95
+2025-06-01,5300,Payment Processing Fees,CC-300 Finance Ops,5253.66
+2025-06-01,6100,Customer Success,CC-400 Customer Success,65200
+2025-06-01,6200,Sales & Marketing,CC-500 Sales & Marketing,218453.0
+2025-06-01,6300,Research & Development,CC-600 R&D,156986.11
+2025-06-01,6400,General & Administrative,CC-700 G&A,57673.18
+2025-07-01,5100,Cloud Hosting,CC-100 Infrastructure,77163.96
+2025-07-01,5200,Customer Support,CC-200 Support,38511.3
+2025-07-01,5300,Payment Processing Fees,CC-300 Finance Ops,5590.31
+2025-07-01,6100,Customer Success,CC-400 Customer Success,66800
+2025-07-01,6200,Sales & Marketing,CC-500 Sales & Marketing,188796.0
+2025-07-01,6300,Research & Development,CC-600 R&D,158877.92
+2025-07-01,6400,General & Administrative,CC-700 G&A,61577.14
+2025-08-01,5100,Cloud Hosting,CC-100 Infrastructure,82691.29
+2025-08-01,5200,Customer Support,CC-200 Support,41341.05
+2025-08-01,5300,Payment Processing Fees,CC-300 Finance Ops,6155.77
+2025-08-01,6100,Customer Success,CC-400 Customer Success,68400
+2025-08-01,6200,Sales & Marketing,CC-500 Sales & Marketing,230020.0
+2025-08-01,6300,Research & Development,CC-600 R&D,157854.85
+2025-08-01,6400,General & Administrative,CC-700 G&A,62537.4
+2025-09-01,5100,Cloud Hosting,CC-100 Infrastructure,90394.74
+2025-09-01,5200,Customer Support,CC-200 Support,40546.2
+2025-09-01,5300,Payment Processing Fees,CC-300 Finance Ops,6233.35
+2025-09-01,6100,Customer Success,CC-400 Customer Success,70000
+2025-09-01,6200,Sales & Marketing,CC-500 Sales & Marketing,176412.0
+2025-09-01,6300,Research & Development,CC-600 R&D,162890.08
+2025-09-01,6400,General & Administrative,CC-700 G&A,60921.93
+2025-10-01,5100,Cloud Hosting,CC-100 Infrastructure,95404.27
+2025-10-01,5200,Customer Support,CC-200 Support,46870.35
+2025-10-01,5300,Payment Processing Fees,CC-300 Finance Ops,6831.41
+2025-10-01,6100,Customer Success,CC-400 Customer Success,71600
+2025-10-01,6200,Sales & Marketing,CC-500 Sales & Marketing,283033.0
+2025-10-01,6300,Research & Development,CC-600 R&D,158923.68
+2025-10-01,6400,General & Administrative,CC-700 G&A,61392.25
+2025-11-01,5100,Cloud Hosting,CC-100 Infrastructure,104942.31
+2025-11-01,5200,Customer Support,CC-200 Support,50149.5
+2025-11-01,5300,Payment Processing Fees,CC-300 Finance Ops,6499.68
+2025-11-01,6100,Customer Success,CC-400 Customer Success,73200
+2025-11-01,6200,Sales & Marketing,CC-500 Sales & Marketing,230252.0
+2025-11-01,6300,Research & Development,CC-600 R&D,166249.54
+2025-11-01,6400,General & Administrative,CC-700 G&A,64543.7
+2025-12-01,5100,Cloud Hosting,CC-100 Infrastructure,104848.58
+2025-12-01,5200,Customer Support,CC-200 Support,50156.85
+2025-12-01,5300,Payment Processing Fees,CC-300 Finance Ops,7893.04
+2025-12-01,6100,Customer Success,CC-400 Customer Success,74800
+2025-12-01,6200,Sales & Marketing,CC-500 Sales & Marketing,254413.0
+2025-12-01,6300,Research & Development,CC-600 R&D,168625.9
+2025-12-01,6400,General & Administrative,CC-700 G&A,61859.14

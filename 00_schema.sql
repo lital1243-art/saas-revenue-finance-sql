@@ -55,12 +55,50 @@ CREATE TABLE marketing_spend (
     spend    DECIMAL(12,2)
 );
 
-COPY plans           FROM 'data/plans.csv'           (HEADER);
-COPY customers       FROM 'data/customers.csv'       (HEADER);
-COPY subscriptions   FROM 'data/subscriptions.csv'   (HEADER);
-COPY invoices        FROM 'data/invoices.csv'        (HEADER);
-COPY payments        FROM 'data/payments.csv'        (HEADER);
-COPY marketing_spend FROM 'data/marketing_spend.csv' (HEADER);
+-- ---------- Cost data (cost allocation & profitability, queries 12–15) ----------
+
+-- Compute units used per account per month. account_id is a customer_id, or an internal test account.
+CREATE TABLE usage (
+    month          DATE,
+    account_id     VARCHAR,
+    compute_units  DECIMAL(12,1)
+);
+
+CREATE TABLE support_tickets (
+    ticket_id       VARCHAR PRIMARY KEY,
+    customer_id     VARCHAR REFERENCES customers (customer_id),
+    created_date    DATE,
+    handle_minutes  INTEGER
+);
+
+-- General ledger: what the books say each cost center spent each month.
+CREATE TABLE gl_expenses (
+    month         DATE,
+    gl_account    VARCHAR,
+    account_name  VARCHAR,
+    cost_center   VARCHAR,
+    amount        DECIMAL(12,2)
+);
+
+-- One rule per cost center: is it allocated to customers, and by which driver.
+CREATE TABLE allocation_rules (
+    cost_center  VARCHAR PRIMARY KEY,
+    cost_type    VARCHAR,          -- COGS / OpEx
+    allocated    VARCHAR,          -- yes / no
+    driver       VARCHAR,
+    rule         VARCHAR
+);
+
+COPY plans           FROM 'plans.csv'           (HEADER);
+COPY customers       FROM 'customers.csv'       (HEADER);
+COPY subscriptions   FROM 'subscriptions.csv'   (HEADER);
+COPY invoices        FROM 'invoices.csv'        (HEADER);
+COPY payments        FROM 'payments.csv'        (HEADER);
+COPY marketing_spend FROM 'marketing_spend.csv' (HEADER);
+COPY usage            FROM 'usage.csv'            (HEADER);
+COPY support_tickets  FROM 'support_tickets.csv'  (HEADER);
+COPY gl_expenses      FROM 'gl_expenses.csv'      (HEADER);
+COPY allocation_rules FROM 'allocation_rules.csv' (HEADER);
 
 -- Helper view: each customer's MRR at the end of every month (Jan 2024 – Dec 2025).
 CREATE VIEW customer_month_mrr AS

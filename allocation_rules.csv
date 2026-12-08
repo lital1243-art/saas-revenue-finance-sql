@@ -1,0 +1,8 @@
+cost_center,cost_type,allocated,driver,rule
+CC-100 Infrastructure,COGS,yes,compute units,Split by each customer's share of compute units used in the month. Internal test accounts keep their share (not allocated).
+CC-200 Support,COGS,yes,support minutes,Split by each customer's share of support handling minutes in the month.
+CC-300 Finance Ops,COGS,yes,estimated payment fee,"Split by estimated fee per payment: card 2.9% + $0.30 (monthly SMB), bank transfer 0.5% (all others)."
+CC-400 Customer Success,OpEx,yes,MRR of Mid-Market & Enterprise,Only Mid-Market and Enterprise customers have a success manager. Split by their MRR in the month.
+CC-500 Sales & Marketing,OpEx,yes,new customers per channel,Spend of each month and channel is split evenly across the customers won in that month and channel.
+CC-600 R&D,OpEx,no,-,Shared cost that no single customer drives. Kept at company level.
+CC-700 G&A,OpEx,no,-,Shared cost that no single customer drives. Kept at company level.

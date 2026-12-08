@@ -1,0 +1,8 @@
+cost_center,cost_type,driver,gl_amount_2025,allocated_to_customers,pct_allocated
+CC-100 Infrastructure,COGS,compute units,912830.0,878974.0,96.3
+CC-200 Support,COGS,support minutes,461266.0,461266.0,100.0
+CC-300 Finance Ops,COGS,estimated payment fee,63455.0,63455.0,100.0
+CC-400 Customer Success,OpEx,MRR of Mid-Market & Enterprise,792000.0,792000.0,100.0
+CC-500 Sales & Marketing,OpEx,new customers per channel,2415363.0,2415363.0,100.0
+CC-600 R&D,OpEx,-,1859452.0,0.0,0.0
+CC-700 G&A,OpEx,-,709775.0,0.0,0.0

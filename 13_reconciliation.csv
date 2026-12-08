@@ -1,0 +1,8 @@
+cost_center,months_checked,gl_amount,allocated_to_customers,not_allocated_by_rule,largest_monthly_difference,status
+CC-100 Infrastructure,24,1165026.0,1120659.0,44367.0,0.0,OK
+CC-200 Support,24,667129.0,667129.0,0.0,0.0,OK
+CC-300 Finance Ops,24,83255.0,83255.0,0.0,0.0,OK
+CC-400 Customer Success,24,1353600.0,1353600.0,0.0,0.0,OK
+CC-500 Sales & Marketing,24,4033344.0,4033344.0,0.0,0.0,OK
+CC-600 R&D,24,3349574.0,0.0,3349574.0,0.0,OK
+CC-700 G&A,24,1304006.0,0.0,1304006.0,0.0,OK

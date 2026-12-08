@@ -5,7 +5,7 @@ Fictional company: "Flowly", a B2B SaaS tool sold on monthly or annual plans.
 Period: Jan 2024 – Dec 2025. Data as of 2025-12-31.
 All data is synthetic and created with a fixed random seed, so results are reproducible.
 
-Run:  python generate_data.py      → writes CSV files to ./data
+Run:  python generate_data.py      → writes the CSV files next to this script
 """
 import csv
 import os
@@ -16,7 +16,7 @@ random.seed(42)
 
 AS_OF = date(2025, 12, 31)
 MONTHS = [date(2024 + (m // 12), m % 12 + 1, 1) for m in range(24)]
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
+OUT = os.path.dirname(os.path.abspath(__file__))
 os.makedirs(OUT, exist_ok=True)
 
 PLANS = [
@@ -211,3 +211,95 @@ write("payments.csv", ["payment_id", "invoice_id", "payment_date", "amount"], pa
 write("marketing_spend.csv", ["month", "channel", "spend"], spend)
 
 print(f"customers={len(customers)} subscriptions={len(subscriptions)} invoices={len(invoices)} payments={len(payments)} spend_rows={len(spend)}")
+
+
+# =====================================================================
+# Cost data (for the cost allocation & profitability part)
+# Uses its own random generator, so the data above does not change.
+# =====================================================================
+rng = random.Random(7)
+
+# Which plan each customer is on at every month end (same rule as the customer_month_mrr view)
+active = {}   # month -> list of (customer_id, plan_id, cycle, mrr)
+for sid, cid, pl, cy, mr, s_, e_ in subscriptions:
+    for mo in MONTHS:
+        me = month_end(mo)
+        if s_ <= me and (e_ == "" or e_ >= me):
+            active.setdefault(mo, []).append((cid, pl, cy, mr))
+
+seg_of = {c[0]: c[2] for c in customers}
+# About 10% of SMB customers are "power users": much more usage and many more support tickets
+power = {c[0] for c in customers if c[2] == "SMB" and rng.random() < 0.10}
+
+BASE_UNITS = {"P1": 25, "P2": 70, "P3": 220, "P4": 700}         # compute units per month
+TICKETS = {"SMB": 0.25, "Mid-Market": 0.7, "Enterprise": 2.2}    # tickets per customer per month
+MINUTES = {"SMB": 28, "Mid-Market": 40, "Enterprise": 55}        # handling minutes per ticket
+
+
+def poisson(lam):
+    k, p, L = 0, 1.0, pow(2.718281828, -lam)
+    while True:
+        p *= rng.random()
+        if p <= L:
+            return k
+        k += 1
+
+
+usage, tickets = [], []
+t_n = 0
+for mo in MONTHS:
+    for cid, pl, cy, mr in active.get(mo, []):
+        seg = seg_of[cid]
+        heavy = cid in power
+        units = BASE_UNITS[pl] * rng.lognormvariate(0, 0.35) * (4.5 if heavy else 1)
+        usage.append([mo, cid, round(units, 1)])
+        for _ in range(poisson(TICKETS[seg] * (5 if heavy else 1))):
+            t_n += 1
+            day = mo + timedelta(days=rng.randint(0, month_end(mo).day - 1))
+            tickets.append([f"T{t_n:06d}", cid, day, max(5, int(rng.gauss(MINUTES[seg], 12)))])
+    # internal test accounts also use the platform (not customers)
+    tot = sum(u[2] for u in usage if u[0] == mo)
+    for acc in ("INTERNAL-QA", "INTERNAL-DEMO"):
+        usage.append([mo, acc, round(tot * rng.uniform(0.015, 0.025), 1)])
+
+# General ledger: what the books say each cost center spent each month
+gl = []
+inv_by_id = {i[0]: i for i in invoices}
+for mi, mo in enumerate(MONTHS):
+    units = sum(u[2] for u in usage if u[0] == mo)
+    minutes = sum(t[3] for t in tickets if t[2].year == mo.year and t[2].month == mo.month)
+    fees = 0.0
+    for p in payments:
+        if p[2].year == mo.year and p[2].month == mo.month:
+            inv = inv_by_id[p[1]]
+            card = inv[5] == "monthly" and seg_of[inv[1]] == "SMB"
+            fees += p[3] * 0.029 + 0.30 if card else p[3] * 0.005
+    spend_m = sum(s[2] for s in spend if s[0] == mo)
+    rows = [
+        ("5100", "Cloud Hosting", "CC-100 Infrastructure", units * 0.42 * rng.uniform(0.97, 1.03)),
+        ("5200", "Customer Support", "CC-200 Support", minutes * 1.05 + 9000),
+        ("5300", "Payment Processing Fees", "CC-300 Finance Ops", fees * rng.uniform(0.98, 1.02)),
+        ("6100", "Customer Success", "CC-400 Customer Success", 38000 + mi * 1600),
+        ("6200", "Sales & Marketing", "CC-500 Sales & Marketing", spend_m),
+        ("6300", "Research & Development", "CC-600 R&D", 110000 + mi * 2500 + rng.uniform(-5000, 5000)),
+        ("6400", "General & Administrative", "CC-700 G&A", 45000 + mi * 800 + rng.uniform(-2500, 2500)),
+    ]
+    for acc, name, cc, amt in rows:
+        gl.append([mo, acc, name, cc, round(amt, 2)])
+
+RULES = [
+    # cost_center, cost_type, allocated, driver, rule
+    ("CC-100 Infrastructure", "COGS", "yes", "compute units", "Split by each customer's share of compute units used in the month. Internal test accounts keep their share (not allocated)."),
+    ("CC-200 Support", "COGS", "yes", "support minutes", "Split by each customer's share of support handling minutes in the month."),
+    ("CC-300 Finance Ops", "COGS", "yes", "estimated payment fee", "Split by estimated fee per payment: card 2.9% + $0.30 (monthly SMB), bank transfer 0.5% (all others)."),
+    ("CC-400 Customer Success", "OpEx", "yes", "MRR of Mid-Market & Enterprise", "Only Mid-Market and Enterprise customers have a success manager. Split by their MRR in the month."),
+    ("CC-500 Sales & Marketing", "OpEx", "yes", "new customers per channel", "Spend of each month and channel is split evenly across the customers won in that month and channel."),
+    ("CC-600 R&D", "OpEx", "no", "-", "Shared cost that no single customer drives. Kept at company level."),
+    ("CC-700 G&A", "OpEx", "no", "-", "Shared cost that no single customer drives. Kept at company level."),
+]
+
+write("usage.csv", ["month", "account_id", "compute_units"], usage)
+write("support_tickets.csv", ["ticket_id", "customer_id", "created_date", "handle_minutes"], tickets)
+write("gl_expenses.csv", ["month", "gl_account", "account_name", "cost_center", "amount"], gl)
+write("allocation_rules.csv", ["cost_center", "cost_type", "allocated", "driver", "rule"], RULES)
+print(f"usage_rows={len(usage)} tickets={len(tickets)} gl_rows={len(gl)}")
